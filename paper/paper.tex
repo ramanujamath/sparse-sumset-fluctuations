@@ -1,0 +1,1220 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+\newcommand{\1}{\mathbf{1}}
+\newcommand{\F}{\mathcal{F}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\sD}{\mathsf{D}}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+
+\title{Gaussian fluctuations and moderate deviations\\ for sparse random sumsets}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $A_p$ contain each nonnegative integer independently with probability $p$, and let $M_p$
+count the nonnegative integers outside $A_p+A_p$. As $p$ tends to zero, we prove three things.
+First, $\Var(M_p)=4p^{-3}+O(p^{-2})$. Second, $(M_p-\E M_p)/(2p^{-3/2})$ is within $O(\sqrt p)$ of
+the standard normal law in Kolmogorov distance. Third, its tails are Gaussian on the logarithmic
+scale throughout the range $1\ll x\ll p^{-1/2}$, measured in standard deviations. This range is
+optimal: explicit density profiles show that the Gaussian rate fails at $x\asymp p^{-1/2}$.
+
+The variance and a Cram\'er-type relative tail estimate come from an explicit first-order
+projection onto the membership variables. The rate comes from the discrete Malliavin--Stein
+method. The moderate deviations use the Doob martingale in the natural order of the integers: its
+predictable derivatives have an exact formula, are bounded by $4/p$ deterministically, and have a
+quadratic variation that concentrates at speed $1/p$.
+
+We also obtain a functional limit, expressed as an integral of Brownian motion, a Gaussian
+transition window, and lower bounds for larger upper deviations.
+\end{abstract}
+
+\noindent\textbf{Mathematics Subject Classification (2020).} Primary 60F05; Secondary 60F10, 11B13, 60C05.
+
+\noindent\textbf{Keywords.} Random sumset; missing sums; Gaussian limit; moderate deviations; Malliavin--Stein method; Freedman's inequality.
+
+\section{Introduction}
+
+The number of integers missing from a random sumset depends strongly on the density of the
+underlying set. We study its fluctuations when this density tends to zero, together with the
+distribution of the missing sums along the nonnegative integers.
+
+All sums below are in the ordinary integers. Write $\N_0=\{0,1,2,\dots\}$. For $0<p<1$, let
+$(X_i)_{i\ge0}$ be independent with $\P(X_i=1)=p$ and $\P(X_i=0)=1-p$, and put
+\[
+A_p=\{i\in\N_0:X_i=1\},\qquad A_p+A_p=\{a+b:a,b\in A_p\}.
+\]
+Repeated summands are allowed. For an event $E$, let $\1_E$ denote its indicator. Define
+\[
+Y_n=\1\{n\notin A_p+A_p\},\qquad M_p=\sum_{n\ge0}Y_n,\qquad r=1-p^2,\qquad q_n=\E Y_n .
+\]
+The representations of a fixed $n$ use disjoint pairs, together with a single diagonal term when
+$n$ is even. Consequently
+\begin{equation}\label{eq:qn}
+q_{2k}=(1-p)r^k,\qquad q_{2k+1}=r^{k+1}\qquad(k\ge0).
+\end{equation}
+In particular,
+\begin{equation}\label{eq:mean}
+\mu_p:=\E M_p=\frac2{p^2}-\frac1p-1 .
+\end{equation}
+The finiteness of this mean implies $M_p<\infty$ almost surely. Also $\sum_n\sqrt{q_n}<\infty$,
+so the partial sums defining $M_p$ converge in $L^2$.
+
+All limits are taken as $p\downarrow0$ unless another limit is specified. The symbols $C,c>0$
+denote absolute constants whose values may change between occurrences; a subscript records any
+permitted dependence on a fixed parameter. We write $f=O(g)$ if $|f|\le Cg$ for all sufficiently
+small $p$, and $f=o(g)$ if $f/g\to0$. For a random variable $Z$ and real $s\ge1$, let
+$\|Z\|_s=(\E|Z|^s)^{1/s}$, and let $\|Z\|_\infty$ be its essential supremum. All logarithms are
+natural. Put
+\[
+L_p=\log(1/p),\qquad W_p=\frac{p^{3/2}}{2}(M_p-\mu_p).
+\]
+Let $\phi$ be the standard normal density, $\Phi$ its distribution function, and
+$\overline\Phi=1-\Phi$.
+
+\begin{theorem}\label{thm:clt}
+As $p\downarrow0$,
+\begin{equation}\label{eq:var}
+\Var(M_p)=\frac4{p^3}+O(p^{-2})
+\end{equation}
+and
+\begin{equation}\label{eq:be}
+\sup_{x\in\mathbb R}|\P(W_p\le x)-\Phi(x)|=O(\sqrt p).
+\end{equation}
+\end{theorem}
+
+The next two results quantify the Gaussian tails. The first is a relative (Cram\'er-type)
+estimate. The second is a logarithmic estimate on the largest possible range.
+
+\begin{theorem}\label{thm:relative}
+Let $a_p\ge0$ satisfy $\sqrt p\,L_p(1+a_p)^5\to0$. Then
+\[
+\sup_{\sigma\in\{-1,1\}}\ \sup_{0\le x\le a_p}\Bigl|\frac{\P(\sigma W_p\ge x)}{\overline\Phi(x)}-1\Bigr|\longrightarrow0 .
+\]
+In particular, this holds whenever $a_p=o(p^{-1/10}L_p^{-1/5})$.
+\end{theorem}
+
+\begin{theorem}\label{thm:md}
+Let $x_p\to\infty$ with $\sqrt p\,x_p\to0$. For either sign $\sigma\in\{-1,1\}$,
+\begin{equation}\label{eq:md}
+\frac1{x_p^2}\log\P(\sigma W_p\ge x_p)\longrightarrow-\frac12 .
+\end{equation}
+Moreover, for every $\delta\in(0,1)$ there are $c(\delta)>0$ and $p_0(\delta)>0$ such that, for
+$0<p\le p_0(\delta)$, all $x\ge0$ and both signs,
+\begin{equation}\label{eq:freedman-explicit}
+\P(\sigma W_p\ge x)\le\exp\Bigl(-\frac{x^2}{2\,(1+\delta+\tfrac23\sqrt p\,x)}\Bigr)+e^{-c(\delta)/p}.
+\end{equation}
+The range is optimal. For every sufficiently small fixed $\theta>0$,
+\[
+\liminf_{p\downarrow0}\ \frac{p}{\theta^2}\log\P\bigl(W_p\ge\theta p^{-1/2}\bigr)>-\frac12 .
+\]
+\end{theorem}
+
+For the spatial distribution of the missing sums, define, for $t\ge0$,
+\[
+Z_p(t)=p^{3/2}\sum_{0\le n\le\lfloor t/p^2\rfloor}(Y_n-q_n).
+\]
+Let $\widetilde Z_p$ be the continuous function obtained by linear interpolation of the values at
+$t=np^2$. Let $B$ be a standard Brownian motion and define
+\[
+G(t)=-\int_0^te^{-u/2}B(u)\,du\qquad(t\ge0),
+\]
+an ordinary integral along the continuous path. For $T>0$, let $C([0,T])$ carry the uniform norm,
+and let $\Rightarrow$ denote convergence in distribution.
+
+\begin{theorem}\label{thm:functional}
+For each fixed $T>0$, $\widetilde Z_p\Rightarrow G$ in $C([0,T])$. For $s,t\ge0$,
+\begin{equation}\label{eq:cov}
+\Cov(G(s),G(t))=\int_0^s\!\!\int_0^te^{-(u+v)/2}\min(u,v)\,du\,dv .
+\end{equation}
+\end{theorem}
+
+\paragraph{Relation to earlier work.}
+Martin and O'Bryant~\cite{MO} computed the expected sumset size of a uniformly random subset of an
+interval. Lazarev, Miller and O'Bryant~\cite{LMO} studied the distribution of the number of missing
+sums at density $1/2$. Chu et~al.~\cite{CKLMSSX} obtained expectation and variance formulas for
+general fixed $p$.
+
+Jambhale, Kaldybayev, Miller and Yao~\cite{JKMY} treated $p\to0$. They showed that the variance
+grows more slowly than the square of the mean, so that $p^2M_p\to2$ in probability. They also
+remarked that central limit theorems for weakly dependent stationary sequences do not apply
+directly, since the indicators $Y_n$ are not stationary. Theorem~\ref{thm:clt} identifies the
+variance constant and the Gaussian fluctuations around this law of large numbers.
+
+Green and Morris~\cite{GM} obtained a sharp exponential estimate for the missing count at density
+$1/2$. Nenadov and Verlinde~\cite{NV} determined the logarithmic asymptotics of upper tails at
+varying density. In their positive-integer convention, for $0<\varepsilon<1/2$ their estimate
+applies when
+\[
+\frac{C\log(1/\varepsilon)}{\sqrt{\varepsilon^3 m}}\le p\le\frac12,
+\]
+and bounds the probability of at least $m$ missing sums by $(1-p)^{m/2-\varepsilon m}$. These
+results concern exponential tails at the scale of the mean. Theorems~\ref{thm:clt}--\ref{thm:functional}
+describe fluctuations at the smaller scale $p^{-3/2}$ and up to deviations of order $p^{-2}$. The
+translation between conventions is recorded in Remark~\ref{rem:convention}. For sparse random sets
+inside a growing interval, Jeong and Miller~\cite{JM} determined phase transitions for the size of
+$L(A)$ under linear forms.
+
+\paragraph{Methods and organisation.}
+Section~\ref{sec:projection} computes the first-order (Hoeffding) projection of $M_p$ and bounds
+the nonlinear remainder uniformly for bounded weights. Section~\ref{sec:moments} controls higher
+moments of the remainder with the resampling inequality of Boucheron, Bousquet, Lugosi and
+Massart~\cite{BBLM}.
+
+Section~\ref{sec:normal} proves Theorem~\ref{thm:clt}, using the Kolmogorov bound of Krokowski,
+Reichenbachs and Th\"ale~\cite{KRT} for functionals of non-symmetric Rademacher sequences, and then
+proves Theorem~\ref{thm:relative}.
+
+Section~\ref{sec:martingale} proves the upper bound in Theorem~\ref{thm:md} with the Doob martingale
+in the natural order. Its predictable derivatives admit an exact formula
+(Lemma~\ref{lem:formula}) and a deterministic bound $4/p$ (Lemma~\ref{lem:det}). Their quadratic
+variation concentrates at speed $1/p$ (Proposition~\ref{prop:Q}), and Freedman's
+inequality~\cite{Freedman} then gives the sharp constant.
+
+Section~\ref{sec:functional} proves the functional limit and a transition window.
+Section~\ref{sec:profiles} uses inhomogeneous product laws to prove the lower bound in
+Theorem~\ref{thm:md}, its optimality, and lower bounds for larger deviations.
+
+We make no claim about the optimal constant in~\eqref{eq:be}, about the range in
+Theorem~\ref{thm:relative}, or about the true large-deviation rate function.
+
+\section{The first-order projection}\label{sec:projection}
+
+For a function $F$ of the membership variables, define its discrete derivative by
+\[
+D_iF=F(X_0,\dots,X_{i-1},1,X_{i+1},\dots)-F(X_0,\dots,X_{i-1},0,X_{i+1},\dots).
+\]
+For a deterministic bounded real sequence $w=(w_n)_{n\ge0}$, put $\|w\|_\infty=\sup_n|w_n|$ and
+\[
+F_w=\sum_{n\ge0}w_nY_n,\qquad P_w=\sum_{i\ge0}c_i(w)(X_i-p),\qquad c_i(w)=\E[D_iF_w].
+\]
+The identity $\E[(F_w-\E F_w)(X_i-p)]=p(1-p)\E[D_iF_w]$ shows that $P_w$ is the orthogonal
+projection of $F_w-\E F_w$ onto the closed linear span of the variables $X_i-p$. Infinite
+expressions are defined by $L^2$ limits of finite sums.
+
+\begin{lemma}\label{lem:residual}
+There is an absolute constant $C$ such that, for $0<p\le1/2$,
+\[
+\E\bigl[(F_w-\E F_w-P_w)^2\bigr]\le C\|w\|_\infty^2p^{-2}.
+\]
+\end{lemma}
+
+\begin{proof}
+It suffices first to treat $w$ with finite support. Put $v=p(1-p)$. Expanding $F_w$ in the
+orthogonal basis $\prod_{i\in S}(X_i-p)$, with $S$ ranging over finite coordinate sets, gives
+\begin{equation}\label{eq:second-order}
+\E\bigl[(F_w-\E F_w-P_w)^2\bigr]\le v^2\sum_{a<b}\E[(D_aD_bF_w)^2].
+\end{equation}
+Indeed, a basis coefficient indexed by $S$ contributes its squared $L^2$ norm to the left side when
+$|S|\ge2$, and contributes $\binom{|S|}2$ times that norm to the right side.
+
+Fix $0\le a<b$ and set $V_n=|D_aD_bY_n|$. If $n<b$ then $V_n=0$. There are at most three
+\emph{exceptional} indices, $n\in\{a+b,2a,2b\}$. At every other index $n\ge b$, the two
+differentiated coordinates belong to distinct non-diagonal representation pairs, and direct
+differentiation of the product defining $Y_n$ gives
+\begin{equation}\label{eq:Vn}
+V_n=X_{n-a}X_{n-b}H_n,
+\end{equation}
+where $H_n$ is the product of the remaining factors $1-X_jX_{n-j}$ and, if applicable, the
+remaining factor $1-X_{n/2}$. At an exceptional index, $V_n$ has the same form with zero or one
+forced membership factor instead of two. In all cases $0\le V_n\le1$.
+
+The non-diagonal pairs for a sum $n$ form a matching. If at most four coordinates are forced to
+equal one in addition to the two differentiated coordinates, at most six of these pair factors
+must be discarded, and all remaining factors concern disjoint, unconditioned coordinates. Since
+$r\ge3/4$, this gives, for nonexceptional $n,m\ge b$,
+\begin{equation}\label{eq:VnVm}
+\E[V_nV_m]\le Cp^{|S_n\cup S_m|}e^{-p^2\max(n,m)/2},\qquad S_n=\{n-a,n-b\}.
+\end{equation}
+To see the exponential factor, retain the matching for the larger index: its surviving size is at
+least $\lfloor\max(n,m)/2\rfloor-6$, which gives the bound $r^{-7}e^{-p^2\max(n,m)/2}$. Dropping a
+loop factor only increases the bound, and a conflict among forced and forbidden coordinates makes
+the product zero.
+
+For $n\ne m$, the sets $S_n,S_m$ intersect only if $|n-m|=b-a$, and then in one element. Thus the
+nonexceptional terms in $\sum_{n,m\ge b}\E[V_nV_m]$ are at most
+\[
+C\Bigl(p^2\sum_{n\ge b}e^{-p^2n/2}+p^3\sum_{n\ge b}e^{-p^2n/2}+p^4\sum_{n,m\ge b}e^{-p^2\max(n,m)/2}\Bigr)\le Ce^{-p^2b/2}.
+\]
+For the last sum, write $n=b+j$, $m=b+k$ and use $\#\{(j,k):\max(j,k)=\ell\}=2\ell+1$.
+
+The exceptional terms obey the same bound. For one exceptional and one nonexceptional index, use
+$V_m\le1$ and $\E V_n\le Cp^2e^{-p^2n/2}$ and sum over the nonexceptional index. If both are
+exceptional, retain the matching for the larger index; the expectation is at most
+$Ce^{-p^2b/2}$. It follows that
+\[
+\E[(D_aD_bF_w)^2]\le\|w\|_\infty^2\,\E\Bigl[\Bigl(\sum_{n\ge b}V_n\Bigr)^2\Bigr]\le C\|w\|_\infty^2e^{-p^2b/2}.
+\]
+Summing over $a<b$ and applying~\eqref{eq:second-order},
+\[
+\E[(F_w-\E F_w-P_w)^2]\le C\|w\|_\infty^2p^2\sum_{b\ge1}b\,e^{-p^2b/2}\le C\|w\|_\infty^2p^{-2}.
+\]
+For general bounded $w$, truncate the sum defining $F_w$. Its $L^2$ convergence follows from
+$\sum_n\sqrt{q_n}<\infty$, and orthogonal projection is an $L^2$ contraction, so the estimate
+passes to the limit.
+\end{proof}
+
+\subsection{Coefficients and variance}
+
+For $n\ge i$ with $n\ne2i$, differentiating the representation pair containing $i$ gives
+$\E[D_iY_n]=-\frac pr q_n$. For the diagonal term $n=2i$ it gives $\E[D_iY_{2i}]=-r^i$.
+Consequently, for $w\equiv1$, the coefficients $c_i=c_i(w)$ satisfy
+\begin{equation}\label{eq:ci}
+c_i=-\frac pr\sum_{n\ge i}q_n-\frac{r^i}{1+p}.
+\end{equation}
+The second term is exactly the correction for the diagonal representation, since
+$r^i-\frac pr q_{2i}=r^i\bigl(1-\frac{p(1-p)}{r}\bigr)=\frac{r^i}{1+p}$. Summing the two geometric
+series in~\eqref{eq:qn} gives
+\begin{equation}\label{eq:ci-explicit}
+c_{2k}=-\frac{2+p}{p(1+p)}r^k-\frac{r^{2k}}{1+p},\qquad
+c_{2k+1}=-\frac{2-p}{p}r^k-\frac{r^{2k+1}}{1+p}.
+\end{equation}
+Uniformly for $i\ge0$ and $0<p\le1/2$,
+\begin{equation}\label{eq:ci-asymp}
+c_i=-\frac2pr^{\lfloor i/2\rfloor}+O\bigl(r^{\lfloor i/2\rfloor}\bigr).
+\end{equation}
+Let $P_p=\sum_ic_i(X_i-p)$ and $R_p=M_p-\mu_p-P_p$. These variables are orthogonal, and
+Lemma~\ref{lem:residual} gives $\E R_p^2=O(p^{-2})$. By independence and~\eqref{eq:ci-asymp},
+\begin{equation}\label{eq:sp}
+s_p^2:=\Var(P_p)=p(1-p)\sum_{i\ge0}c_i^2=\frac4{p^3}+O(p^{-2}),
+\end{equation}
+because the leading geometric sum is $\sum_ir^{2\lfloor i/2\rfloor}=2/(1-r^2)$. Adding the variances
+of the orthogonal variables $P_p$ and $R_p$ proves~\eqref{eq:var}.
+
+For later use, put
+\[
+U_p=\frac{p^{3/2}}2P_p,\qquad V_p=\frac{p^{3/2}}2R_p,
+\]
+so that $W_p=U_p+V_p$ and $\E V_p^2=O(p)$.
+
+\section{Higher moments of the remainder}\label{sec:moments}
+
+\begin{lemma}\label{lem:tailcount}
+For sufficiently small $p>0$, set $N=\lceil16p^{-2}L_p\rceil$ and $T_N=\sum_{n>N}Y_n$. For every
+integer $2\le q\le(8p)^{-1}$, $\|T_N\|_q\le Cq$.
+\end{lemma}
+
+\begin{proof}
+We first record a graph estimate. Let $H$ be a finite simple graph in which each vertex belongs to
+at most $k$ edges. Select each vertex independently with probability $p$. Expose, in any fixed
+order, the requirements that its edges do not have both endpoints selected. Let $B$ be the event
+that all previous requirements hold, and let $uv$ be the next edge. Removing the previous edges
+incident to $u$ or $v$ gives an event $B'$ independent of $X_u,X_v$, with $B\subseteq B'$.
+Conditional on selecting $u$ and $v$, the event $B$ requires at most $2k$ neighbours to be absent
+and requires $B'$. Setting these neighbours to zero can only increase the probability of the
+decreasing event $B'$. Consequently
+\[
+\P(X_u=X_v=1\mid B)=p^2\frac{\P(B\mid X_u=X_v=1)}{\P(B)}\ge p^2(1-p)^{2k}.
+\]
+Multiplying the conditional avoidance probabilities proves
+\begin{equation}\label{eq:graph}
+\P(\text{no edge of $H$ has both endpoints selected})\le\exp\{-p^2(1-p)^{2k}|E(H)|\}.
+\end{equation}
+
+For distinct integers $n_1,\dots,n_k$, the union of their non-diagonal representation pairs is a
+simple graph of maximum degree at most $k$ with at least $\frac12\sum_jn_j$ edges. Diagonal
+constraints may be dropped for an upper bound. When $p\le1/2$ and $k\le(8p)^{-1}$,
+$(1-p)^{2k}\ge e^{-4kp}\ge e^{-1/2}>1/2$. Thus
+\begin{equation}\label{eq:prodY}
+\E\prod_{j=1}^kY_{n_j}\le\exp\Bigl\{-\frac{p^2}4\sum_{j=1}^kn_j\Bigr\}.
+\end{equation}
+Define $\lambda_N=\sum_{n>N}e^{-p^2n/4}\le8p^{-2}e^{-p^2N/4}\le8p^2\le1$ for small $p$. Summing
+\eqref{eq:prodY} over ordered distinct indices gives $\E(T_N)_k\le\lambda_N^k$ for $1\le k\le q$,
+where $(m)_k=m(m-1)\cdots(m-k+1)$. The identity $m^q=\sum_kS(q,k)(m)_k$, with Stirling numbers
+$S(q,k)$, gives $\E T_N^q\le\E Z^q$ for $Z$ Poisson with mean $\lambda_N$. Since
+$z^q\le q!e^z$ and $\E e^Z\le e^{e-1}$, we obtain $\|T_N\|_q\le Cq$.
+\end{proof}
+
+\begin{lemma}\label{lem:Rmoments}
+There are absolute constants $C$ and $p_0>0$ such that, for $0<p\le p_0$ and every integer
+$2\le q\le(8p)^{-1}$,
+\begin{equation}\label{eq:Rq}
+\|R_p\|_q\le Cp^{-1}L_p(q+L_p)^2 .
+\end{equation}
+Consequently, after enlarging $C$, for $2\le t\le(16p)^{-1}$,
+\begin{equation}\label{eq:Vtail}
+\P\bigl(|V_p|>C\sqrt p\,L_p(t+L_p)^2\bigr)\le e^{-t}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+First consider $F_N=\sum_{n=0}^NY_n$ as a function of the $d_N=N+1$ variables
+$X_0,\dots,X_N$, with $N=\lceil16p^{-2}L_p\rceil$. Let $P_N$ be its first-order projection and
+$R_N=F_N-\E F_N-P_N$.
+
+We use the following consequence of~\cite[Theorem~2]{BBLM}. For a real function $F$ of
+$X=(X_0,\dots,X_N)$, let $F^{(i)}$ be obtained by replacing $X_i$ with an independent copy, and put
+$V_F=\sum_i\E[(F-F^{(i)})^2\mid X]$. For real $s\ge2$,
+\begin{equation}\label{eq:bblm}
+\|F-\E F\|_s\le C\sqrt s\,\|V_F\|_{s/2}^{1/2}.
+\end{equation}
+Indeed, the two one-sided variance quantities in that theorem are each bounded by $V_F$. For
+Bernoulli coordinates,
+\[
+V_F=\sum_iw_i(D_iF)^2,\qquad w_i=p+(1-2p)X_i .
+\]
+Put $K=\sum_iX_i$ and $S=d_Np+K$. Since $0\le w_i\le p+X_i$, the weights sum to at most $S$. The
+bound $\E e^K\le e^{(e-1)d_Np}$ implies $\P(K>(e-1)d_Np+u)\le e^{-u}$, and hence
+\begin{equation}\label{eq:S}
+\|S\|_s\le C(d_Np+s)\qquad(s\ge1).
+\end{equation}
+
+For $1\le d\le N$ define
+\[
+Q_d=\sum_{j=0}^{N-d}X_jX_{j+d},\qquad H_N=\max_{0\le i<j\le N}|D_iD_jF_N|.
+\]
+The derivative classification in Lemma~\ref{lem:residual} gives
+\begin{equation}\label{eq:HN}
+H_N\le3+\max_{1\le d\le N}Q_d,
+\end{equation}
+since the three exceptional indices contribute at most three and every remaining term in
+$|D_iD_jF_N|$ is at most $X_{m-i}X_{m-j}$, which is counted in $Q_{j-i}$.
+
+For fixed $d$, the edges $\{j,j+d\}$ form a union of paths, so they split into two matchings.
+Write $Q_d=Q_{d,0}+Q_{d,1}$ accordingly. Within each matching the edge indicators are independent
+Bernoulli($p^2$), and the Cauchy--Schwarz inequality gives
+$\E e^{Q_d/2}\le\exp\{(e-1)d_Np^2/2\}$. An exponential Markov bound and a union bound over $d$ show
+\[
+\P\Bigl(\max_dQ_d>(e-1)d_Np^2+2\log d_N+2u\Bigr)\le e^{-u}\qquad(u\ge0),
+\]
+and integration yields
+\begin{equation}\label{eq:Hnorm}
+\|H_N\|_s\le C(d_Np^2+s+\log d_N)\qquad(s\ge1).
+\end{equation}
+
+Set $g_i=D_iF_N-\E D_iF_N=D_iR_N$ and $s=2q+\log d_N$. Applying~\eqref{eq:bblm} to $R_N$ and
+then H\"older's inequality gives
+\[
+\|R_N\|_q\le C\sqrt q\,\|S\|_q^{1/2}\,\bigl\|\max_i|g_i|\bigr\|_{2q}.
+\]
+Since $s\ge2q$ and $d_N^{1/s}\le e$, we have $\|\max_i|g_i|\|_{2q}\le e\max_i\|g_i\|_s$. Each $g_i$
+is centered and independent of $X_i$. Applying~\eqref{eq:bblm} again, to $g_i$, its resampling
+variance is at most $SH_N^2$, because $D_jg_i=D_jD_iF_N$ for $j\ne i$ and $D_ig_i=0$. Therefore
+$\|g_i\|_s\le C\sqrt s\,\|S\|_s^{1/2}\|H_N\|_{2s}$. Combining with~\eqref{eq:S}
+and~\eqref{eq:Hnorm},
+\[
+\|R_N\|_q\le C\sqrt{qs}\,(d_Np+s)(d_Np^2+s).
+\]
+For the chosen $N$, $\log d_N\le CL_p$, $d_Np\le Cp^{-1}L_p$ and $d_Np^2\le CL_p$. Also
+$q\le(8p)^{-1}$. It follows that
+\begin{equation}\label{eq:RN}
+\|R_N\|_q\le Cp^{-1}L_p(q+L_p)^2 .
+\end{equation}
+
+It remains to pass to the full count. Let $P^{\rm tail}=P_p-P_N$ be the projection of
+$T_N-\E T_N$, with coefficients $d_i=\E D_iT_N$. The calculation leading to~\eqref{eq:ci} gives
+\[
+\sum_i|d_i|\le\frac pr\sum_{m>N}(m+1)q_m+\frac1{1+p}\sum_{2i>N}r^i\le Cp^{-3}(1+p^2N)e^{-p^2N/2}\le Cp^5(1+L_p).
+\]
+Thus $\|P^{\rm tail}\|_\infty\le Cp^5(1+L_p)$. The identity
+$R_p=R_N+(T_N-\E T_N)-P^{\rm tail}$ and Lemma~\ref{lem:tailcount} prove~\eqref{eq:Rq}. Finally,
+take $q=\lceil t\rceil$, multiply~\eqref{eq:Rq} by $p^{3/2}/2$, and apply Markov's inequality at
+$e$ times that moment bound. Enlarging $C$ absorbs the rounding of $t$ and proves~\eqref{eq:Vtail}.
+\end{proof}
+
+\section{Normal approximation and relative tails}\label{sec:normal}
+
+\subsection{The Kolmogorov rate}
+
+\begin{lemma}\label{lem:derivmoments}
+There are absolute constants $C$ and $p_0>0$ such that, for $0<p\le p_0$, all $k\ge0$ and all
+$0\le a<b$,
+\begin{align}
+\E(D_kM_p)^4&\le Cp^{-4}e^{-p^2k/4},\label{eq:D4}\\
+\E(D_aD_bM_p)^4&\le Ce^{-p^2b/4},\label{eq:DD4}\\
+\E W_p^4&\le C.\label{eq:W4}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Throughout, \emph{pairs of $n$} are its non-diagonal representation pairs $\{j,n-j\}$, $j<n-j$.
+There are $\lceil n/2\rceil\ge n/2$ of them, and they are pairwise disjoint. Pairs belonging to
+different $n$ are different sets.
+
+\emph{Proof of~\eqref{eq:D4}.} We have $D_kY_n=0$ for $n<k$. For $n=2k$,
+$|D_kY_{2k}|\le Z^\circ:=\prod_{j<k}(1-X_jX_{2k-j})$, and $\E Z^\circ=r^k\le e^{-p^2k}$. For
+$n\ge k$ with $n\ne2k$, differentiating the pair $\{k,n-k\}$ gives
+\[
+|D_kY_n|\le X_{n-k}Z_n,
+\]
+where $Z_n$ is the product of $1-X_jX_{n-j}$ over the other pairs of $n$. Hence
+$|D_kM_p|\le Z^\circ+\Sigma$, where $\Sigma=\sum_{n\in J}X_{n-k}Z_n$ and
+$J=\{n\ge k:n\ne2k\}$.
+
+Expand $\E\Sigma^4$ over ordered $4$-tuples in $J$. A tuple with value set $S$, $|S|=s$,
+contributes $\E\prod_{n\in S}X_{n-k}Z_n$. The \emph{forced} set
+$F=\{n-k:n\in S\}$ has $s$ elements, none equal to $k$. Let $\mathcal H$ be the graph whose edges
+are the pairs of the $n\in S$ that avoid $F\cup\{k\}$. Then $\prod_{n\in S}Z_n$ is at most the
+indicator that no edge of $\mathcal H$ has both endpoints selected. This indicator is independent
+of $(X_f)_{f\in F}$.
+
+Each vertex lies in at most one pair of each $n$, so $\mathcal H$ has maximum degree at most $4$.
+Since the pairs of a fixed $n$ are disjoint, at most $s+1\le5$ of them meet $F\cup\{k\}$. Hence
+$|E(\mathcal H)|\ge\sum_{n\in S}(n/2-5)$. By~\eqref{eq:graph}, and since $(1-p)^8\ge1/2$ for small $p$,
+\[
+\E\prod_{n\in S}X_{n-k}Z_n\le p^s\exp\Bigl\{-\frac{p^2}2\sum_{n\in S}\Bigl(\frac n2-5\Bigr)\Bigr\}\le2p^s\exp\Bigl\{-\frac{p^2}4\sum_{n\in S}n\Bigr\}.
+\]
+At most $s^4\le256$ ordered tuples have a given value set, and
+$\sum_{n\ge k}pe^{-p^2n/4}\le u:=5p^{-1}e^{-p^2k/4}$. Therefore
+\[
+\E\Sigma^4\le512\sum_{s=1}^4u^s\le C(u+u^4)\le Cp^{-4}e^{-p^2k/4}.
+\]
+Since $(x+y)^4\le8x^4+8y^4$ and $\E(Z^\circ)^4\le e^{-p^2k}$, this proves~\eqref{eq:D4}.
+
+\emph{Proof of~\eqref{eq:DD4}.} By the classification in Lemma~\ref{lem:residual},
+$D_aD_bY_n=0$ for $n<b$. Let $\mathcal E\subseteq\{a+b,2a,2b\}\cap[b,\infty)$ be the set of
+exceptional indices. Write $J'$ for the remaining indices $n\ge b$, and put $d=b-a$. Then
+\[
+|D_aD_bM_p|\le\sum_{n\in\mathcal E}Z'_n+\sum_{n\in J'}X_{n-a}X_{n-b}Z'_n,
+\]
+where $Z'_n$ is the product of $1-X_jX_{n-j}$ over the pairs of $n$ not containing $a$ or $b$.
+
+Denote the summands on the right by $\xi_n\in\{0,1\}$, for $n\in\mathcal E\cup J'$. Each
+$\xi_n$ is a product of indicators. Hence, for an ordered $4$-tuple with value set $S$, we have
+$\prod_{i=1}^4\xi_{n_i}=\prod_{n\in S}\xi_n$, and
+\begin{equation}\label{eq:DD4-expand}
+\E(D_aD_bM_p)^4\le\sum_{1\le|S|\le4}|S|^4\,\E\prod_{n\in S}\xi_n\le256\sum_{1\le|S|\le4}\E\prod_{n\in S}\xi_n,
+\end{equation}
+where $S$ ranges over subsets of $\mathcal E\cup J'$.
+
+Fix $S$ and write $S'=S\cap J'$. Let $F=\bigcup_{n\in S'}\{n-a,n-b\}$ be the set of forced
+coordinates, so $|F|\le8$, and let $\mathcal H$ be the graph of pairs of the $n\in S$ that avoid
+$F\cup\{a,b\}$. The pairs of a fixed $n$ are disjoint, so each $n$ loses at most $|F|+2\le10$ of
+them. Moreover $\mathcal H$ is independent of $(X_f)_{f\in F}$ and has maximum degree at most $4$.
+By~\eqref{eq:graph}, exactly as in the proof of~\eqref{eq:D4},
+\begin{equation}\label{eq:DD4-S}
+\E\prod_{n\in S}\xi_n\le p^{|F|}\exp\Bigl\{-\frac{p^2}2\sum_{n\in S}\Bigl(\frac n2-10\Bigr)\Bigr\}\le2p^{|F|}\exp\Bigl\{-\frac{p^2}4\sum_{n\in S}n\Bigr\}.
+\end{equation}
+
+\emph{Counting forced coordinates.} For $n\ne m$ in $J'$, the sets $\{n-a,n-b\}$ and $\{m-a,m-b\}$
+meet only if $|n-m|=d$, and then in exactly one point, since $(n+d)-b=n-a$. Join $n,m\in S'$ when
+$|n-m|=d$. Each vertex has at most two neighbours ($n\pm d$), so the components are arithmetic
+progressions $n_0,n_0+d,\dots,n_0+(t-1)d$; call these \emph{chains}. A chain of length $t$ has
+exactly $t+1$ forced coordinates, and different chains have disjoint forced sets. Hence
+$p^{|F|}=\prod_{\text{chains}}p^{t+1}$.
+
+\emph{Summation.} Call the \emph{shape} of $S$ the list of its chain lengths together with the subset
+$S\cap\mathcal E$. There are boundedly many shapes, and for a given shape the set $S$ is determined
+by the starting points $n_0\ge b$ of its chains. Since every $n\in S$ is at least $b$, and a chain
+contributes $\sum_{l<t}(n_0+ld)\ge tn_0$ to $\sum_{n\in S}n$, \eqref{eq:DD4-S} gives, for each shape,
+\[
+\sum_{S\text{ of this shape}}\E\prod_{n\in S}\xi_n\le2\prod_{\text{chains}}\Bigl(\sum_{n_0\ge b}p^{t+1}e^{-p^2tn_0/4}\Bigr)\prod_{n\in S\cap\mathcal E}e^{-p^2b/4}.
+\]
+Each chain factor is at most $p^{t+1}(1+4/(tp^2))e^{-p^2tb/4}\le5e^{-p^2b/4}$, and each exceptional
+factor is at most $e^{-p^2b/4}$. Every factor is at most $5$, and since $S\ne\emptyset$ at least one
+factor is present. So each shape contributes at most $2\cdot5^4e^{-p^2b/4}$. Summing over the
+boundedly many shapes and inserting into~\eqref{eq:DD4-expand} gives~\eqref{eq:DD4}.
+
+\emph{Proof of~\eqref{eq:W4}.} The summands of $U_p$ are independent, centered and bounded by
+$C\sqrt p$, with total variance $1+O(p)$. Rosenthal's inequality gives $\E U_p^4\le C$.
+Moreover~\eqref{eq:Rq} with $q=4$ gives $\|V_p\|_4\le C\sqrt pL_p^3\to0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:clt}]
+The variance estimate was proved in Section~\ref{sec:projection}. For~\eqref{eq:be}, put
+$\sigma_p^2=\Var(M_p)$, $F=(M_p-\mu_p)/\sigma_p$ and $\omega_k=2X_k-1$.
+
+\emph{Truncation.} For $N\ge0$ let $M^{(N)}=\E[M_p\mid\F_N]$, $\sigma_N^2=\Var M^{(N)}$ and
+$F^{(N)}=(M^{(N)}-\mu_p)/\sigma_N$. Each $F^{(N)}$ depends only on $\omega_0,\dots,\omega_N$, so it
+lies in the domain of the discrete gradient. Because conditioning on $\F_N$ integrates out only
+coordinates beyond $N$, we have $D_kM^{(N)}=\E[D_kM_p\mid\F_N]$ and
+$D_\ell D_kM^{(N)}=\E[D_\ell D_kM_p\mid\F_N]$ for $k,\ell\le N$, and these vanish otherwise.
+Conditional Jensen therefore transfers~\eqref{eq:D4}, \eqref{eq:DD4} and the bound
+$\E(M^{(N)}-\mu_p)^4\le\E(M_p-\mu_p)^4$ to $M^{(N)}$. Moreover $\sigma_N\uparrow\sigma_p$ by
+martingale convergence, so $\sigma_N^{-4}\le2\sigma_p^{-4}$ for $N\ge N_0(p)$. We bound
+$d_K(F^{(N)},\mathcal N(0,1))$ uniformly in $N\ge N_0(p)$ and then let $N\to\infty$.
+
+\emph{The Kolmogorov bound.} We apply~\cite[Theorem~4.1]{KRT}, quoted with its constants. In that
+paper the gradient of a functional of the Rademacher sequence $(\omega_k)$, with
+$\P(\omega_k=1)=p$, is $\sD_kG=\sqrt{p(1-p)}\,(G_k^+-G_k^-)$, where $G_k^\pm$ is $G$ with
+$\omega_k$ set to $\pm1$. Thus, for $G=F^{(N)}$,
+\[
+\sD_kG=\frac{\sqrt{p(1-p)}}{\sigma_N}D_kM^{(N)},\qquad\sD_\ell\sD_kG=\frac{p(1-p)}{\sigma_N}D_\ell D_kM^{(N)},
+\]
+and $\sD_k\sD_kG=0$. The theorem applies to $G$ in the domain of the gradient with $\E G=0$ and
+$\E G^2=1$. It states that, for $r,s,t\in(1,\infty)$ with $1/r+1/s+1/t=1$, the Kolmogorov distance
+$d_K(G,\mathcal N(0,1))$ is at most $B_1+\cdots+B_7$, where (with $F$ replaced by $G$)
+\begin{align*}
+B_1^2&=\tfrac{15}4\sum_{j,k,\ell}\bigl(\E[(\sD_jF)^2(\sD_kF)^2]\bigr)^{1/2}\bigl(\E[(\sD_\ell\sD_jF)^2(\sD_\ell\sD_kF)^2]\bigr)^{1/2},\\
+B_2^2&=\tfrac34\sum_{j,k,\ell}\tfrac1{p(1-p)}\E[(\sD_\ell\sD_jF)^2(\sD_\ell\sD_kF)^2],\qquad
+B_3=\tfrac{\sqrt{2\pi}}8\sum_k\tfrac1{\sqrt{p(1-p)}}\E|\sD_kF|^3,\\
+B_4&=\tfrac12\|F\|_r\sum_k\tfrac1{\sqrt{p(1-p)}}\bigl(\E|\sD_kF|^{2s}\bigr)^{1/s}\bigl(\E|\sD_kF|^t\bigr)^{1/t},\qquad
+B_5^2=\sum_k\tfrac1{p(1-p)}\E(\sD_kF)^4,\\
+B_6^2&=6\sum_{k,\ell}\tfrac1{p(1-p)}\bigl(\E(\sD_kF)^4\bigr)^{1/2}\bigl(\E(\sD_\ell\sD_kF)^4\bigr)^{1/2},\qquad
+B_7^2=3\sum_{k,\ell}\tfrac1{p^2(1-p)^2}\E(\sD_\ell\sD_kF)^4 .
+\end{align*}
+We take $r=4$, $s=2$, $t=4$.
+
+By~\eqref{eq:var}, $\sigma_N^{-4}\le2\sigma_p^{-4}\le2p^6$ for small $p$ and $N\ge N_0(p)$. Write
+$\varepsilon_k=e^{-p^2k/4}$. Lemma~\ref{lem:derivmoments}, transferred as above, gives
+\[
+\E(\sD_kF)^4\le Cp^4\varepsilon_k,\qquad\E(\sD_\ell\sD_kF)^4\le Cp^{10}\varepsilon_{\max(k,\ell)},
+\]
+where, to lighten notation, we keep writing $F$ for $F^{(N)}$ until the end of the proof. All
+constants are independent of $N$.
+We use three elementary sums, valid for each fixed $\alpha\in\{\frac14,\frac12,\frac34,1\}$:
+\begin{gather*}
+\textstyle\sum_k\varepsilon_k^\alpha\le Cp^{-2},\qquad\sum_{k,\ell}\varepsilon_{\max(k,\ell)}^\alpha\le\sum_m(2m+1)\varepsilon_m^\alpha\le Cp^{-4},\\
+\textstyle\sum_{j,k,\ell}\varepsilon_{\max(\ell,j)}^{\alpha}\varepsilon_{\max(\ell,k)}^{\alpha}=\sum_\ell\Bigl(\sum_j\varepsilon^\alpha_{\max(\ell,j)}\Bigr)^2\le\sum_\ell\bigl(\ell+1+Cp^{-2}\bigr)^2\varepsilon_\ell^{2\alpha}\le Cp^{-6}.
+\end{gather*}
+By the Cauchy--Schwarz inequality, $\E[X^2Y^2]^{1/2}\le\|X\|_4\|Y\|_4$. Hence:
+\begin{itemize}
+\item $B_1^2\le Cp^2\cdot p^5\sum_{j,k,\ell}\varepsilon_{\max(\ell,j)}^{1/4}\varepsilon_{\max(\ell,k)}^{1/4}\le Cp$;
+\item $B_2^2\le Cp^{-1}p^{10}\sum_{j,k,\ell}\varepsilon_{\max(\ell,j)}^{1/2}\varepsilon_{\max(\ell,k)}^{1/2}\le Cp^3$;
+\item $B_3\le Cp^{-1/2}\sum_k(Cp^4\varepsilon_k)^{3/4}\le C\sqrt p$;
+\item $B_4\le C\|F\|_4\,p^{-1/2}\sum_k(\E(\sD_kF)^4)^{3/4}\le C\sqrt p$, using $\|F^{(N)}\|_4\le\sqrt2\,\|M_p-\mu_p\|_4/\sigma_p=\sqrt2\,\|F\|_4$ for $N\ge N_0(p)$ and~\eqref{eq:W4}, since $M_p-\mu_p=2W_p/p^{3/2}$;
+\item $B_5^2\le Cp^{-1}p^4\sum_k\varepsilon_k\le Cp$;
+\item $B_6^2\le Cp^{-1}p^2p^5\sum_{k,\ell}\varepsilon_{\max(k,\ell)}^{1/2}\le Cp^2$;
+\item $B_7^2\le Cp^{-2}p^{10}\sum_{k,\ell}\varepsilon_{\max(k,\ell)}\le Cp^4$.
+\end{itemize}
+Therefore $d_K(F^{(N)},\mathcal N(0,1))\le C\sqrt p$ for every $N\ge N_0(p)$, with $C$ absolute.
+
+\emph{Removing the truncation.} $F^{(N)}\to F$ in $L^2$. For $x\in\mathbb R$ and $\eta>0$,
+\[
+\P(F\le x)\le\P(F^{(N)}\le x+\eta)+\P(|F^{(N)}-F|>\eta)\le\Phi(x+\eta)+C\sqrt p+\P(|F^{(N)}-F|>\eta),
+\]
+and symmetrically from below. Letting $N\to\infty$ and then $\eta\downarrow0$ gives
+$d_K(F,\mathcal N(0,1))\le C\sqrt p$.
+
+Finally, $W_p=\kappa_pF$ with $\kappa_p=p^{3/2}\sigma_p/2=1+O(p)$ by~\eqref{eq:var}, and
+$\sup_x|\Phi(x/\kappa_p)-\Phi(x)|\le C|\kappa_p-1|$. This proves~\eqref{eq:be}.
+\end{proof}
+
+\begin{remark}
+We expect $\sqrt p$ to be the true order of the Kolmogorov distance, but we do not prove a
+matching lower bound. The third cumulant of the linear part is
+$\kappa_3(U_p)=(p^{3/2}/2)^3\,p(1-p)(1-2p)\sum_ic_i^3=-\tfrac23\sqrt p\,(1+o(1))$, by a direct
+computation from~\eqref{eq:ci-asymp}. The nonlinear part $V_p$ may contribute to the third
+cumulant of $W_p$ at the same order. Identifying the leading correction would therefore require
+the joint cumulants of $U_p$ and $V_p$, which we do not compute.
+\end{remark}
+
+\subsection{Relative Gaussian tails}
+
+\begin{lemma}\label{lem:cramer}
+Let $z_p\ge0$ satisfy $\sqrt p(1+z_p^3)\to0$. Uniformly for $0\le x\le z_p$ and
+$\sigma\in\{-1,1\}$,
+\[
+\frac{\P(\sigma U_p\ge x)}{\overline\Phi(x)}=1+O\bigl(\sqrt p(1+x^3)\bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+First normalize by the exact variance, writing $T=P_p/s_p=\sum_i\xi_i$ with
+$\xi_i=c_i(X_i-p)/s_p$. The summands are independent and centered, with $\sum_i\E\xi_i^2=1$ and
+$|\xi_i|\le\beta_p=C\sqrt p$. For each fixed $p$ their deterministic bounds are summable, so
+$K(t)=\log\E e^{tT}$ is smooth on the real line.
+
+Under the probability measure with density $e^{tT-K(t)}$, each centered summand has absolute value
+at most $2\beta_p$, so $|K'''(t)|\le2\beta_pK''(t)$. Since $K''(0)=1$, integration gives, whenever
+$\beta_p|t|=o(1)$,
+\[
+K(t)=\frac{t^2}2+O(\beta_p|t|^3),\qquad K'(t)=t+O(\beta_pt^2),\qquad K''(t)=1+O(\beta_p|t|).
+\]
+For $0<x\le z_p$ these give $K'(0)=0$ and $K'(2x)>x$ for small $p$. Strict convexity then gives a
+unique $t\in(0,2x)$ with $K'(t)=x$; set $t=0$ when $x=0$. In either case $t=x+O(\beta_px^2)$. Set
+$s^2=K''(t)$.
+
+Under the tilted law, $(T-x)/s$ has variance one and the sum of its third absolute moments is
+$O(\beta_p)$. The Berry--Esseen inequality for independent summands~\cite[Ch.~V]{Petrov} bounds its
+distance from the standard normal law, in distribution functions, by $O(\beta_p)$. Define
+\[
+I(v)=\int_0^\infty e^{-vz}\frac{e^{-z^2/2}}{\sqrt{2\pi}}\,dz=e^{v^2/2}\overline\Phi(v)\qquad(v\ge0).
+\]
+We will use
+\begin{equation}\label{eq:Ibounds}
+\frac c{1+v}\le I(v)\le\frac C{1+v},\qquad|I'(v)|\le CI(v)\qquad(v\ge0).
+\end{equation}
+For the lower bound, restrict the integral to $0\le z\le(1+v)^{-1}$. For the upper bound, use
+$I(v)\le1/2$ when $v\le1$ and $I(v)\le\phi(0)/v$ when $v>1$. Differentiating under the integral
+gives $|I'(v)|\le C/(1+v)^2$ by the same division into two ranges.
+
+Changing measure, and applying the distribution-function bound to a function of total variation at
+most two, gives
+\[
+\P(T\ge x)=e^{K(t)-tx}\{I(ts)+O(\beta_p)\}.
+\]
+Here $ts=x+O(\beta_px^2)$ and $K(t)-tx=-x^2/2+O(\beta_px^3)$. Comparison with
+$\overline\Phi(x)=e^{-x^2/2}I(x)$ proves the asserted relative error for $T$; the same argument
+applies to $-T$.
+
+Finally, $U_p=(1+O(p))T$ by~\eqref{eq:sp}. By~\eqref{eq:Ibounds}, the logarithmic derivative
+$\phi/\overline\Phi$ of $\overline\Phi$ is at most $C(1+x)$ for $x\ge0$. Changing the endpoint by
+the factor $1+O(p)$ therefore changes the normal tail by a relative $O(p(1+x^2))$, which is
+absorbed. Uses of Berry--Esseen for infinite series follow by truncation.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:relative}]
+Set $t_p=2(a_p^2+L_p+1)$ and $\delta_p=C\sqrt p\,L_p(t_p+L_p)^2$, with $C$ from~\eqref{eq:Vtail}.
+For small $p$, $t_p$ lies in the permitted range, and~\eqref{eq:Vtail} gives
+$\P(|V_p|>\delta_p)\le e^{-t_p}\le p^2e^{-2a_p^2}$. The lower bound in~\eqref{eq:Ibounds} implies
+\[
+\frac{\P(|V_p|>\delta_p)}{\overline\Phi(a_p)}\le Cp^2(1+a_p)e^{-3a_p^2/2}\to0 .
+\]
+
+Moreover $\delta_p(1+a_p)\to0$. If $a_p\ge\sqrt{L_p}$ this follows from the hypothesis on
+$\sqrt pL_p(1+a_p)^5$; otherwise $\delta_p(1+a_p)\le C\sqrt pL_p^{7/2}\to0$. The hypothesis also
+implies $\sqrt p(1+(a_p+\delta_p)^3)\to0$.
+
+For $\delta_p\le x\le a_p$, sandwich the probability for $\sigma W_p$ between those for $\sigma U_p$
+at $x+\delta_p$ and $x-\delta_p$, with additive error $\P(|V_p|>\delta_p)$.
+Lemma~\ref{lem:cramer} applies uniformly at these endpoints, and their Gaussian tails differ from
+$\overline\Phi(x)$ by a relative $o(1)$ because $\delta_p(1+a_p)\to0$.
+
+For $0\le x<\delta_p$, Theorem~\ref{thm:clt} and continuity of $\Phi$ give the conclusion, because
+$\delta_p\to0$ and $\overline\Phi(x)$ is bounded away from zero. Strict versus weak inequalities
+cost at most twice the uniform distribution-function error, since the normal law has no atoms.
+\end{proof}
+
+\section{The Doob martingale and moderate deviations}\label{sec:martingale}
+
+Let $\F_i=\sigma(X_0,\dots,X_i)$, with $\F_{-1}$ trivial, and put
+\[
+K_i=|A_p\cap[0,i)|,\qquad e_i=(1-p)^{K_i}.
+\]
+For a product measure, the Doob martingale of $F\in L^2$ along the coordinate order has increments
+\begin{equation}\label{eq:doob}
+\E[F\mid\F_i]-\E[F\mid\F_{i-1}]=(X_i-p)\,g_i,\qquad g_i:=\E[D_iF\mid\F_{i-1}].
+\end{equation}
+Hence $F-\E F=\sum_{i\ge0}(X_i-p)g_i$, in $L^2$ and almost surely. Moreover $\E g_i=\E D_iF$,
+and the predictable quadratic variation
+\[
+Q:=\sum_{i\ge0}p(1-p)g_i^2
+\]
+satisfies $\E Q=\Var F$.
+
+For $0\le k<i$ define
+\[
+\Pi_{k,i}=\1\{k+i\notin B+B\},\qquad B=A_p\cap(k,i),
+\]
+so that $\Pi_{k,i}$ depends only on $X_j$, $k<j<i$, and $\Pi_{i-1,i}=1$.
+
+\begin{lemma}[Exact predictable derivatives]\label{lem:formula}
+Let $F=F_w$. For every $i\ge0$,
+\[
+-g_i=e_i\,a_i(w)+\sum_{k<i}w_{k+i}\,X_k\,e_k\,\Pi_{k,i},\qquad a_i(w)=\sum_{n\ge2i}w_n\beta_{i,n},
+\]
+where $\beta_{i,2i}=1$ and, for $n>2i$,
+$\beta_{i,n}=p\,r^{u(i,n)}(1-p)^{\1\{n\ \mathrm{even}\}}$ with $u(i,n)=\#\{j:i<j<n/2\}$. In
+particular $0\le a_i(w)\le\|w\|_\infty(1+2/p)$.
+\end{lemma}
+
+\begin{proof}
+Only $n\ge i$ contributes. Fix $n$ and condition on $\F_{i-1}$.
+
+\emph{Case $n\ge2i$.} A pair $\{j,n-j\}$ with $j<i$ has $X_j$ known and partner $n-j>i$ unknown.
+These partners are distinct, so the pairs contribute $\prod_{j<i}(1-pX_j)=e_i$. Differentiating the
+pair containing $i$ gives $-X_{n-i}$, of mean $p$; when $n=2i$ it is the diagonal factor and gives
+$-1$. Pairs with $i<j<n/2$ are fully unknown and contribute $r$ each, and the diagonal factor (when
+$n/2>i$) contributes $1-p$.
+
+\emph{Case $i\le n<2i$, with $k=n-i$.} Differentiation gives $-X_k$. Pairs with $j<k$ have
+unknown partner $n-j>i$ and contribute $e_k$. Pairs with $k<j\le n-j$ lie inside $(k,i)$ and are
+known; together with the diagonal they form $\Pi_{k,i}$.
+
+The bound on $a_i$ follows from $\sum_{n>2i}r^{u(i,n)}=2\sum_{t\ge0}r^t=2/p^2$.
+\end{proof}
+
+\begin{lemma}[Deterministic bound]\label{lem:det}
+If $\|w\|_\infty\le1$ and $p\le1/2$, then $|g_i|\le1+3/p\le4/p$ for all $i$.
+\end{lemma}
+
+\begin{proof}
+$e_ia_i\le1+2/p$. Listing $A_p\cap[0,i)$ as $k_0<k_1<\cdots$, we have $e_{k_m}=(1-p)^m$, so
+$\sum_{k<i}X_ke_k\le\sum_{m\ge0}(1-p)^m=1/p$.
+\end{proof}
+
+We use Freedman's inequality~\cite{Freedman}. Let $(\zeta_i)$ be martingale differences with
+$\zeta_i\le b$, and let $V_n=\sum_{i\le n}\E[\zeta_i^2\mid\F_{i-1}]$. Then for $y,\sigma^2>0$,
+\begin{equation}\label{eq:freedman}
+\P\Bigl(\exists n:\ \sum_{i\le n}\zeta_i\ge y,\ V_n\le\sigma^2\Bigr)\le\exp\Bigl(-\frac{y^2}{2(\sigma^2+by/3)}\Bigr).
+\end{equation}
+For~\eqref{eq:doob}, $\E[\zeta_i^2\mid\F_{i-1}]=p(1-p)g_i^2$, and $\zeta_i\le|g_i|$.
+
+\begin{lemma}[A priori bounds]\label{lem:apriori}
+Let $q_*=\lfloor(8p)^{-1}\rfloor$ and $\lambda_N=\sum_{n>N}e^{-p^2n/4}$. For small $p$:
+\begin{enumerate}
+\item[(a)] $\P(T_N\ge e(\lambda_N+q_*))\le e^{-q_*}$ for every $N\ge-1$, where $T_N=\sum_{n>N}Y_n$;
+\item[(b)] $\P(M_p\ge15p^{-2})\le e^{-q_*}$;
+\item[(c)] $\P(\sum_{i\ge0}e_i\ge5p^{-2})\le e^{-1/p}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) By~\eqref{eq:prodY}, which holds for any $k\le(8p)^{-1}$ distinct indices,
+$\E(T_N)_k\le\lambda_N^k$ for $k\le q_*$, so $\E T_N^{q_*}\le\E Z^{q_*}$ with
+$Z\sim\mathrm{Poi}(\lambda_N)$. Since $S(q,k)\le\binom qkq^{q-k}$, we have
+$\E Z^q\le(\lambda_N+q)^q$, and Markov's inequality applies.
+
+(b) is (a) with $N=-1$, using $\lambda_{-1}\le1+4/p^2$.
+
+(c) Write $\sum_ie_i=\sum_{m\ge0}(1-p)^m\ell_m$, where the $\ell_m\ge1$ are independent geometric
+($p$) gap lengths. For $0\le\theta\le p/2$, $\log\E e^{\theta\ell_m}\le3\theta/p$. Taking
+$\theta_m=\frac p2(1-p)^m$ gives $\log\E\exp(\frac p2\sum_ie_i)\le\frac3{2p}$, and Markov's
+inequality gives the bound.
+\end{proof}
+
+\begin{proposition}[Crude concentration at speed $1/p$]\label{prop:crude}
+There are absolute $c,C>0$ such that, for $\|w\|_\infty\le1$, $0<\varepsilon\le1$ and small $p$,
+\[
+\P\bigl(|F_w-\E F_w|\ge\varepsilon p^{-2}\bigr)\le2e^{-c\varepsilon^2/p}+Cp^{-3}e^{-q_*}.
+\]
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{lem:formula},
+\[
+\sum_i|g_i|\le\Bigl(1+\frac2p\Bigr)\sum_ie_i+\sum_kX_ke_kM^*_k,\qquad M^*_k:=\sum_{i>k}\Pi_{k,i}.
+\]
+With $B'=A_p\cap(k,\infty)-(k+1)$ we have $k+i\in(A_p\cap(k,i))+(A_p\cap(k,i))$ if and only if
+$i-k-2\in B'+B'$. Hence $M^*_k=1+M(B')$, where $M(B')$ has the law of $M_p$ and is independent of
+$\F_k$.
+
+List $A_p$ as $k_0<k_1<\cdots$, so that $\sum_kX_ke_kM^*_k=\sum_m(1-p)^mM^*_{k_m}$. Let
+$R=\lceil p^{-2}\rceil$.
+\begin{itemize}
+\item The event $k_R>2p^{-3}$ has probability at most $e^{-c/p^2}$.
+\item A union bound over positions $\le2p^{-3}$ and Lemma~\ref{lem:apriori}(b) give
+$\max_{m<R}M^*_{k_m}\le1+15p^{-2}$, except on probability $2p^{-3}e^{-q_*}$.
+\item For $m\ge R$, the strong Markov property gives
+$\E\sum_{m\ge R}(1-p)^mM^*_{k_m}\le(1-p)^Rp^{-1}(1+\mu_p)\le2e^{-1/p}p^{-3}$, and Markov's
+inequality at level $p^{-3}$ applies.
+\end{itemize}
+Together with Lemma~\ref{lem:apriori}(c), $\sum_i|g_i|\le C_1p^{-3}$ outside an event of
+probability at most $Cp^{-3}e^{-q_*}$. On that event, Lemma~\ref{lem:det} gives
+$Q\le p\cdot\frac4p\cdot C_1p^{-3}=4C_1p^{-3}$.
+
+Now apply~\eqref{eq:freedman} with $b=4/p$, $\sigma^2=4C_1p^{-3}$ and $y=\varepsilon p^{-2}$; the
+exponent is at least $\varepsilon^2/(2p(4C_1+\frac43))$. The martingale converges almost surely,
+so $\{F_w-\E F_w>y\}$ is contained in the event that some partial sum exceeds $y$. Applying the
+same argument to $-F_w$ completes the proof.
+\end{proof}
+
+\begin{proposition}[Sharp quadratic variation]\label{prop:Q}
+Let $F=M_p$. For every $\delta\in(0,1)$ there are $c(\delta)>0$ and $p_0(\delta)>0$ such that
+\[
+\P\bigl(Q\ge(1+\delta)\,4p^{-3}\bigr)\le e^{-c(\delta)/p}\qquad(0<p\le p_0(\delta)).
+\]
+\end{proposition}
+
+\begin{proof}
+Fix $T\ge1$ and $\eta,\varepsilon\in(0,1)$, to be chosen depending on $\delta$, and let
+$N=\lfloor T/p^2\rfloor$. Each event below fails with probability at most
+$\mathrm{poly}(1/p)\,e^{-c/p}$, where $c=c(T,\eta,\varepsilon)>0$. We assume $p\le\varepsilon$.
+
+\emph{Walk.} $K_k$ is binomial with variance at most $pk\le T/p$ for $k\le N$. Bernstein's
+inequality and a union bound over $k\le N$ give $K_k\ge pk-\eta/p$ for all $k\le N$, except on
+probability $(N+1)e^{-\eta^2/(2p(T+\eta))}$. On this event, for $k\le N$,
+\[
+e_k\le(1-p)^{pk}(1-p)^{-\eta/p}\le e^{2\eta}e^{-p^2k}.
+\]
+
+\emph{The sum $G_i$, for $i\le N$.} Put $G_i=\sum_{k<i}X_ke_k\Pi_{k,i}$, so that
+$|g_i|=e_ia_i+G_i$. On the walk event, $G_i\le e^{2\eta}H_i$, where
+\[
+H_i=\sum_{k<i}v_kX_k\Pi_{k,i},\qquad v_k=e^{-p^2k}.
+\]
+Reveal $X_{i-1},X_{i-2},\dots,X_0$ in this reverse order. Since $\Pi_{k,i}$ is determined before
+$X_k$ is revealed,
+\[
+H_i=p\sum_{k<i}v_k\Pi_{k,i}+\sum_{k<i}v_k\Pi_{k,i}(X_k-p).
+\]
+The second sum is a martingale in the reverse filtration, with increments at most $1$ and quadratic
+variation at most $p\sum_kv_k\le2/p$. By~\eqref{eq:freedman} it is at most $\varepsilon/p$, except
+on probability $e^{-\varepsilon^2/(5p)}$.
+
+For the first sum, the reversed prefix $A^*=\{i-1-j:j\in A_p\cap[0,i)\}$ is again Bernoulli($p$)
+on $[0,i)$; extend it independently to $\N_0$. A pair $j,j'\in(k,i)$ with $j+j'=k+i$ corresponds to
+$(i-1-j)+(i-1-j')=i-2-k$. Hence $\Pi_{k,i}=Y^*_{i-2-k}$ for $k\le i-2$, where $Y^*_m$ is the
+missing-sum indicator of $A^*$. So
+\[
+\sum_{k<i}v_k\Pi_{k,i}=v_{i-1}+F^*_{w'},\qquad w'_m=v_{i-2-m}\1\{m\le i-2\}\in[0,1].
+\]
+Proposition~\ref{prop:crude} gives $pF^*_{w'}\le p\,\E F^*_{w'}+\varepsilon/p$. Since
+$q_m\le r^{m/2}\le e^{-p^2m/2}$ and $e^{p^2/2}-1\ge p^2/2$,
+\[
+p\,\E F^*_{w'}\le pe^{-p^2(i-2)}\sum_{m=0}^{i-2}e^{p^2m/2}\le\frac2pe^{2p^2}\bigl(e^{-p^2i/2}-e^{-p^2i}\bigr).
+\]
+
+\emph{Assembly for $i\le N$.} By Lemma~\ref{lem:formula}, $e_ia_i\le e^{2\eta}e^{-p^2i}(1+2/p)$.
+Combining, and absorbing the terms $p\,v_{i-1}\le p$ and $e^{-p^2i}\le1$ into
+$\frac2p\varepsilon$ (as $p\le\varepsilon$), we get, uniformly in $i\le N$,
+\[
+|g_i|\le e^{2\eta+2p^2}\cdot\frac2p\bigl(e^{-p^2i/2}+3\varepsilon\bigr).
+\]
+Squaring and summing, with $\sum_ie^{-p^2i}\le(1+p^2)/p^2$, $\sum_{i\le N}e^{-p^2i/2}\le3/p^2$ and
+$N+1\le2T/p^2$,
+\[
+\sum_{i\le N}p(1-p)g_i^2\le\frac4{p^3}\,e^{4\eta+4p^2}\bigl(1+p^2+18\varepsilon+18T\varepsilon^2\bigr).
+\]
+
+\emph{Tail, $i>N$.} By Lemma~\ref{lem:det}, $\sum_{i>N}p(1-p)g_i^2\le4\sum_{i>N}|g_i|$, and
+$|g_i|\le(1+2/p)e_i+G_i$. There are three contributions.
+\begin{itemize}
+\item Outside probability $e^{-cT/p}$ we have $K_N\ge T/(2p)$, hence $e_N\le e^{-T/2}$. Then
+$\sum_{i>N}e_i\le e_N\sum_{i>N}(1-p)^{K_i-K_N}\le5e^{-T/2}p^{-2}$, by Lemma~\ref{lem:apriori}(c)
+applied to the walk restarted at $N$.
+\item For $k<N/2$ and $i>N$ we have $i-k-2>N/2-2$. By the identity in the proof of
+Proposition~\ref{prop:crude}, $\sum_{i>N}\Pi_{k,i}$ is at most a tail count $T_{N/2-2}$ for an
+independent copy. By Lemma~\ref{lem:apriori}(a) it is at most $e(\lambda_{N/2-2}+q_*)\le\eta p^{-2}$
+once $T$ is large in terms of $\eta$ and $p$ is small. A union bound over $k<N/2$ and
+$\sum_kX_ke_k\le1/p$ bound this contribution by $\eta p^{-3}$.
+\item For $k\ge N/2$: outside probability $e^{-cT/p}$, $e_{N/2}\le e^{-T/4}$. The argument in the
+proof of Proposition~\ref{prop:crude}, applied after position $N/2$, gives
+$\sum_{k\ge N/2}X_ke_kM^*_k\le17e^{-T/4}p^{-3}$.
+\end{itemize}
+Thus $\sum_{i>N}p(1-p)g_i^2\le4(15e^{-T/2}+\eta+17e^{-T/4})p^{-3}$.
+
+\emph{Choice of parameters.} Choose $T$ with $4(15e^{-T/2}+17e^{-T/4})\le\delta/8$, then $\eta$
+with $e^{4\eta}\le1+\delta/8$ and $4\eta\le\delta/8$, and then $\varepsilon$ with
+$18\varepsilon+18T\varepsilon^2\le\delta/8$. For $p$ small this makes
+$Q\le(1+\delta)4p^{-3}$ outside the union of the exceptional events, whose total probability is
+at most $e^{-c(\delta)/p}$.
+\end{proof}
+
+\begin{proof}[Proof of the upper bound in Theorem~\ref{thm:md}]
+Apply~\eqref{eq:freedman} to the martingale $\sigma(M_p-\mu_p)=\sum_i\sigma(X_i-p)g_i$, with
+increments at most $b=4/p$ (Lemma~\ref{lem:det}), $y=2xp^{-3/2}$ and
+$\sigma^2=(1+\delta)4p^{-3}$. Since
+\[
+\frac{y^2}{2(\sigma^2+by/3)}=\frac{x^2}{2(1+\delta+\frac23\sqrt p\,x)},
+\]
+Proposition~\ref{prop:Q} gives~\eqref{eq:freedman-explicit}. As in the proof of
+Proposition~\ref{prop:crude}, almost-sure convergence of the martingale lets us pass from partial
+sums to the limit.
+
+If $x_p\to\infty$ and $\sqrt px_p\to0$, then $px_p^2\to0$. Choose $\delta=\delta_p\downarrow0$
+slowly enough that $c(\delta_p)/p\ge x_p^2/\delta_p$ for small $p$; this is possible because, for
+each fixed $\delta$, $c(\delta)/(px_p^2)\to\infty$. Then~\eqref{eq:freedman-explicit} gives
+$\limsup x_p^{-2}\log\P(\sigma W_p\ge x_p)\le-\frac12$.
+
+The matching lower bound is Theorem~\ref{thm:lower}, and the optimality statement is
+Corollary~\ref{cor:optimal}.
+\end{proof}
+
+\begin{remark}
+Theorem~\ref{thm:md} contains a logarithmic moderate-deviation principle on the full range
+$1\ll x\ll p^{-1/2}$. The relative statement, Theorem~\ref{thm:relative}, is proved only on the
+smaller range $x=o(p^{-1/10}L_p^{-1/5})$. A martingale version of the tilting in
+Lemma~\ref{lem:cramer} might extend it; we do not pursue this.
+\end{remark}
+
+\section{The missing-sum profile and a transition window}\label{sec:functional}
+
+\begin{proof}[Proof of Theorem~\ref{thm:functional}]
+Define
+\[
+S_n=\sum_{i=0}^n(X_i-p),\qquad B_p(t)=\sqrt p\,S_{\lfloor t/p^2\rfloor}.
+\]
+After removing its initial value, $B_p$ is a martingale with jumps bounded by $\sqrt p$. The
+cumulative conditional variance of its increments up to time $t$ is $p^2(1-p)\lfloor t/p^2\rfloor$,
+which converges uniformly to $t$ on bounded intervals, and its initial value is at most $\sqrt p$
+in absolute value. The martingale functional central limit theorem~\cite[Theorem~2.1]{Whitt}
+therefore gives a Brownian limit, also for linear interpolation in the uniform topology.
+
+Write $P_p(t)$ for the first-order projection of $\sum_{n\le\lfloor t/p^2\rfloor}Y_n$. The
+derivative calculation leading to~\eqref{eq:ci}, followed by interchanging finite sums, yields the
+exact identity
+\begin{equation}\label{eq:Pt}
+P_p(t)=-\frac pr\sum_{n\le\lfloor t/p^2\rfloor}q_nS_n-\frac1{1+p}\sum_{i\le\lfloor t/(2p^2)\rfloor}r^i(X_i-p).
+\end{equation}
+Uniformly for $0\le n\le T/p^2$, $q_n=e^{-p^2n/2}+O_T(p)$. Thus the first term on the right,
+multiplied by $p^{3/2}$, equals
+\[
+-\frac{p^2}r\sum_{n\le\lfloor t/p^2\rfloor}q_nB_p(p^2n),
+\]
+a Riemann sum with limit $G$ in the uniform topology. More precisely, the interpolated $B_p$
+converges to $B$ and its uniform norm is bounded in probability. The uniform estimate for $q_n$ and
+the vanishing mesh $p^2$ then give the integral limit by the continuous mapping theorem.
+
+The second term in~\eqref{eq:Pt} is negligible after the same normalization. The weighted partial
+sums are martingales, and Doob's maximal inequality bounds their expected squared maximum by
+$4p(1-p)\sum_ir^{2i}=O(p^{-1})$; after multiplication by $p^3$ this is $O(p^2)$. The normalized
+projection process therefore has the claimed continuous limit and is asymptotically uniformly
+continuous in probability.
+
+It remains to make the remainder uniform in $t$. Lemma~\ref{lem:residual}, with weights
+$\1\{n\le\lfloor t/p^2\rfloor\}$, gives $\E[(Z_p(t)-p^{3/2}P_p(t))^2]\le Cp$. Partition $[0,T]$
+into $K_p=\lceil p^{-3/4}\rceil$ equal intervals. By the union bound and Chebyshev's inequality,
+the maximum of the remainders at the partition points tends to zero in probability, since
+$pK_p\to0$. Within one interval, the deterministic oscillation bound
+$|Z_p(t)-Z_p(t_j)|\le p^{3/2}(T/(K_pp^2)+1)=O_T(p^{1/4})$ holds. The oscillation of the
+normalized projection on these intervals tends to zero in probability by its continuous limit.
+Linear interpolation changes $Z_p$ by at most $p^{3/2}$. Formula~\eqref{eq:cov} follows from the
+Brownian covariance.
+\end{proof}
+
+\begin{remark}
+The integral $G(\infty)=-\int_0^\infty e^{-u/2}B(u)\,du$ exists in $L^2$ and has variance
+\[
+\int_0^\infty\!\!\int_0^\infty e^{-(u+v)/2}\min(u,v)\,du\,dv=\int_0^\infty\Bigl(\int_x^\infty e^{-u/2}du\Bigr)^2dx=4,
+\]
+which explains the constant in~\eqref{eq:var}. Theorem~\ref{thm:clt} does not require exchanging
+the limits $p\downarrow0$ and $T\to\infty$.
+\end{remark}
+
+\begin{corollary}[Transition window]\label{cor:window}
+Fix $x\in\mathbb R$. For positive integers $m\to\infty$, put
+$p_m=\sqrt{2/m}+2^{-1/4}x\,m^{-3/4}$. Then $\P(M_{p_m}\ge m)\to1-\Phi(x)$.
+\end{corollary}
+
+\begin{proof}
+For large $m$, $p_m\in(0,1)$. Expansion of~\eqref{eq:mean} gives
+$(m-\mu_{p_m})/(2p_m^{-3/2})\to x$. Apply Theorem~\ref{thm:clt}. Replacing $m$ by $m-1$ changes
+the normalized endpoint by $p_m^{3/2}/2\to0$, so the weak inequality creates no additional term.
+\end{proof}
+
+\begin{remark}[Positive-integer convention]\label{rem:convention}
+If the random set is sampled from $\{1,2,\dots\}$ and missing sums are counted in the same set,
+translation by one shows that the missing count has the law of $M_p+1$. Its mean is
+$2p^{-2}-p^{-1}$, and all fluctuation and window constants above are unchanged.
+\end{remark}
+
+\section{Lower bounds from density profiles}\label{sec:profiles}
+
+For deviations beyond the Gaussian scale we change the inclusion probabilities near the origin,
+where the first-order coefficients are largest in absolute value. Reducing them gives upper
+deviations, and increasing them gives lower deviations.
+
+\subsection{The tilted product law}
+
+For $|a|<1$ define
+\[
+\rho_a(t)=1-ae^{-t/2}\quad(t\ge0),\qquad h(z)=z\log z-z+1\quad(z>0).
+\]
+Let $Q_{p,a}$ be the product law under which the membership variables are independent with
+probabilities $p_i=p\rho_a(p^2i)$. For each fixed $a_0<1$, these lie in $(0,1)$ for small $p$,
+uniformly for $|a|\le a_0$. Denote the original law by $\P_p$, and define
+\begin{align}
+\Psi(a)&=\int_0^\infty\exp\Bigl(-\frac12\int_0^t\rho_a(u)\rho_a(t-u)\,du\Bigr)dt,\label{eq:Psi}\\
+J(a)&=\int_0^\infty h(\rho_a(t))\,dt.\label{eq:J}
+\end{align}
+Both integrals are finite for $|a|<1$. Direct integration gives
+\begin{gather}
+\int_0^t\rho_a(u)\rho_a(t-u)\,du=t-4a(1-e^{-t/2})+a^2te^{-t/2},\label{eq:conv}\\
+J(a)=2\sum_{k\ge2}\frac{a^k}{k^2(k-1)}.\label{eq:Jseries}
+\end{gather}
+In particular, as $a\to0$,
+\begin{equation}\label{eq:expansions}
+\Psi(a)=2+2a+\frac56a^2+O(a^3),\qquad J(a)=\frac12a^2+\frac19a^3+O(a^4).
+\end{equation}
+
+\begin{lemma}\label{lem:tilt}
+Fix $a_0\in(0,1)$. Uniformly for $|a|\le a_0$,
+\begin{gather}
+p^2\E_{Q_{p,a}}M_p=\Psi(a)+O_{a_0}(p),\label{eq:tiltmean}\\
+\Var_{Q_{p,a}}(M_p)\le C_{a_0}p^{-3}.\label{eq:tiltvar}
+\end{gather}
+The laws $Q_{p,a}$ and $\P_p$ are equivalent. Writing $\Lambda_{p,a}=\log(dQ_{p,a}/d\P_p)$,
+\begin{gather}
+\E_{Q_{p,a}}\Lambda_{p,a}=J(a)/p+O_{a_0}(a^2),\label{eq:tiltlambda}\\
+\Var_{Q_{p,a}}(\Lambda_{p,a})\le C_{a_0}a^2/p.\label{eq:tiltlambdavar}
+\end{gather}
+\end{lemma}
+
+\begin{proof}
+Write $q^{(a)}_n=\E_{Q_{p,a}}Y_n$. Independence of the representation pairs gives
+\[
+q_n^{(a)}=\prod_{0\le i<n/2}(1-p_ip_{n-i})\times\begin{cases}1-p_{n/2},&n\text{ even},\\1,&n\text{ odd}.\end{cases}
+\]
+Put $t=p^2n$. The function $u\mapsto\rho_a(u)\rho_a(t-u)$ on $[0,t]$ is symmetric about $t/2$, and
+its total variation is bounded uniformly in $t$ and $|a|\le a_0$. A Riemann-sum estimate followed
+by $\log(1-z)=-z+O(z^2)$ gives
+\[
+\log q_n^{(a)}=-\frac12\int_0^t\rho_a(u)\rho_a(t-u)\,du+O_{a_0}(p+p^2t),
+\]
+where the $O(p)$ term includes the possible diagonal factor. Since $\rho_a\ge1-a_0$, both the
+product and its integral approximation have an exponential envelope. For small $p$ this implies
+\[
+\Bigl|q_n^{(a)}-\exp\Bigl\{-\frac12\int_0^{p^2n}\rho_a(u)\rho_a(p^2n-u)\,du\Bigr\}\Bigr|\le C_{a_0}(p+p^4n)e^{-c_{a_0}p^2n}.
+\]
+By~\eqref{eq:conv}, the integral approximation has derivative bounded by $C_{a_0}e^{-c_{a_0}t}$,
+so its Riemann-sum error on the half-line is $O_{a_0}(p^2)$. Summing the displayed error over $n$
+and multiplying by $p^2$ gives $O_{a_0}(p)$, proving~\eqref{eq:tiltmean}.
+
+For the variance, the orthogonal expansion used in Lemma~\ref{lem:residual} remains valid with
+coordinate variances $v_i=p_i(1-p_i)$, and all inclusion probabilities lie between positive
+constant multiples of $p$. The same matching argument gives
+$\E_{Q_{p,a}}[(D_bD_cM_p)^2]\le C_{a_0}e^{-c_{a_0}p^2\max(b,c)}$ for $b\ne c$. Each forced
+coordinate contributes at most $C_{a_0}p$, each retained pair at most $1-(1-a_0)^2p^2$, and the
+classification of overlapping forced coordinates is unchanged. Multiplying by $v_bv_c$ and summing
+bounds the nonlinear residual variance by $C_{a_0}p^{-2}$. For the first-order part,
+$|\E_{Q_{p,a}}D_iM_p|\le C_{a_0}p^{-1}e^{-c_{a_0}p^2i}$: the non-diagonal terms form a geometric
+sum of terms at most $C_{a_0}pe^{-c_{a_0}p^2n}$, and the diagonal term is at most
+$C_{a_0}e^{-c_{a_0}p^2i}$. The first-order variance is therefore at most $C_{a_0}p^{-3}$,
+proving~\eqref{eq:tiltvar}. Truncation justifies the expansions.
+
+For the likelihood ratio, put $u_i=e^{-p^2i/2}$. The finite-coordinate densities have second
+moments under $\P_p$ equal to finite products of
+\[
+1+\frac{(p_i-p)^2}{p(1-p)}=1+\frac{pa^2u_i^2}{1-p}.
+\]
+Since $\sum_iu_i^2<\infty$ for fixed $p$, the density martingale is bounded in $L^2$ and converges
+to the density of $Q_{p,a}$; the reverse densities behave in the same way, which proves
+equivalence. The log likelihood is the convergent sum
+\[
+\Lambda_{p,a}=\sum_{i\ge0}\Bigl[X_i\log(1-au_i)+(1-X_i)\log\Bigl(1+\frac{pau_i}{1-p}\Bigr)\Bigr].
+\]
+The sums of the expectations and of the variances of its terms converge, so the series converges in
+$L^2(Q_{p,a})$ and almost surely, and its exponential agrees with the limit of the
+finite-coordinate densities.
+
+The expected $i$th term is $p\,h(1-au_i)+O_{a_0}(p^2a^2u_i^2)$. The remainder comes from expanding
+the second logarithm, whose linear part cancels the linear part of $p(1-au_i)\log(1-au_i)$. The
+Riemann-sum error for $h(1-ae^{-t/2})$ is $O_{a_0}(p^2a^2)$ after multiplication by the mesh $p^2$,
+since its total variation is $O_{a_0}(a^2)$. Thus
+$p\sum_ih(1-au_i)=J(a)/p+O_{a_0}(pa^2)$. Also $p^2\sum_iu_i^2=O(1)$, proving~\eqref{eq:tiltlambda}.
+The coefficient of $X_i$ in the log likelihood is at most $C_{a_0}|a|u_i$ in absolute value, so
+independence gives $\Var_{Q_{p,a}}\Lambda_{p,a}\le C_{a_0}pa^2\sum_iu_i^2\le C_{a_0}a^2/p$.
+
+Finally,~\eqref{eq:conv} follows by multiplying the two factors, and the expansion
+$h(1-z)=\sum_{k\ge2}z^k/(k(k-1))$ proves~\eqref{eq:Jseries}. Termwise expansion
+of~\eqref{eq:Psi}, justified by an exponential envelope for $|a|\le a_0$,
+gives~\eqref{eq:expansions}.
+\end{proof}
+
+\subsection{The Gaussian lower bound on the full range}
+
+\begin{theorem}\label{thm:lower}
+Let $x_p\to\infty$ and $\sqrt px_p\to0$. For either fixed sign $\sigma\in\{-1,1\}$,
+\[
+\liminf_{p\downarrow0}\frac1{x_p^2}\log\P(\sigma W_p\ge x_p)\ge-\frac12 .
+\]
+\end{theorem}
+
+\begin{proof}
+Abbreviate $x=x_p$ and put
+\[
+\varepsilon_p=\sqrt p\,x,\qquad\eta=\sqrt{\varepsilon_p}+x^{-1/2},\qquad a=\sigma(1+\eta)\varepsilon_p .
+\]
+Then $\eta\to0$, $\eta x\to\infty$ and $\varepsilon_p/\eta\to0$.
+
+By~\eqref{eq:mean}, \eqref{eq:expansions} and Lemma~\ref{lem:tilt}, under $Q_{p,a}$,
+\[
+\E_{Q_{p,a}}(\sigma W_p)=(1+\eta)x+O(\varepsilon_px+\sqrt p),\qquad\Var_{Q_{p,a}}W_p=O(1).
+\]
+The difference between this mean and $x$ tends to infinity, so Chebyshev's inequality gives
+$Q_{p,a}(\sigma W_p\ge x)\to1$.
+
+Writing $d=\E_{Q_{p,a}}\Lambda_{p,a}$, the lemma gives $d=(1+o(1))x^2/2$ and
+$\Var_{Q_{p,a}}\Lambda_{p,a}=O(x^2)$. It follows that $Q_{p,a}(\Lambda_{p,a}\le d+\eta x^2)\to1$.
+Changing measure on the intersection of these two events yields
+$\P(\sigma W_p\ge x)\ge e^{-d-\eta x^2}(1-o(1))$. Taking logarithms and dividing by $x^2$ proves
+the result.
+\end{proof}
+
+With the upper bound proved in Section~\ref{sec:martingale}, this completes~\eqref{eq:md}.
+
+\subsection{Larger upper deviations}
+
+For larger upper deviations, the profile can be combined with an initial interval containing no
+selected integer. For real $z$ write $z_+=\max(z,0)$. For $y>2$ define the construction cost
+\begin{equation}\label{eq:Iprof}
+I_{\rm prof}(y)=\inf_{0\le a<1}\Bigl(J(a)+\frac{(y-\Psi(a))_+}2\Bigr).
+\end{equation}
+The name refers only to this family of constructions; it does not identify the true large-deviation
+rate.
+
+\begin{theorem}\label{thm:LD}
+For every fixed $y>2$,
+\begin{equation}\label{eq:LD}
+\liminf_{p\downarrow0}p\log\P(p^2M_p\ge y)\ge-I_{\rm prof}(y).
+\end{equation}
+Moreover, $I_{\rm prof}(y)<(y-2)/2$, and as $d\downarrow0$,
+\begin{equation}\label{eq:Iexp}
+I_{\rm prof}(2+d)=\frac{d^2}8-\frac{11d^3}{288}+O(d^4).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Fix $a\in[0,1)$ and $b\ge0$ with $2b+\Psi(a)>y$. Force the first $\ell=\lceil b/p^2\rceil$
+coordinates to vanish. This has probability $(1-p)^\ell$, and $p\log(1-p)^\ell\to-b$.
+
+Conditional on this event, translate the remaining random set by $-\ell$. Its membership variables
+again have the original law, and the missing count equals $2\ell+M'_p$, where $M'_p$ has the law of
+$M_p$. Apply $Q_{p,a}$ to the translated set. Lemma~\ref{lem:tilt} gives $p^2M'_p\to\Psi(a)$ and
+$p\Lambda_{p,a}\to J(a)$ in $Q_{p,a}$-probability.
+
+For fixed $\gamma>0$, changing measure on the event
+$\{2p^2\ell+p^2M'_p\ge y,\ p\Lambda_{p,a}\le J(a)+\gamma\}$ gives the lower bound
+$-b-J(a)-\gamma$. Let $\gamma\downarrow0$, then let $b$ decrease to $(y-\Psi(a))_+/2$, using a
+positive perturbation if equality occurs. Taking the infimum over $a$ proves~\eqref{eq:LD}.
+
+For fixed $y>2$, choose $a>0$ small enough that $\Psi(a)<y$. By~\eqref{eq:expansions},
+$J(a)+(y-\Psi(a))/2=(y-2)/2-a+O(a^2)$, which proves $I_{\rm prof}(y)<(y-2)/2$.
+
+Both $J$ and $\Psi$ are strictly increasing on $[0,1)$: $J$ by~\eqref{eq:Jseries}, and $\Psi$
+because $\rho_a$ decreases pointwise in $a$. For small $d>0$ there is a unique small $a(d)>0$ with
+$\Psi(a(d))=2+d$. On $0\le a\le a(d)$ the derivative of the cost in~\eqref{eq:Iprof} is
+$J'(a)-\Psi'(a)/2<0$, and above $a(d)$ the cost is the increasing function $J(a)$. Thus the infimum
+is $J(a(d))$. Inverting~\eqref{eq:expansions} gives $a(d)=d/2-5d^2/48+O(d^3)$, and substitution
+proves~\eqref{eq:Iexp}.
+\end{proof}
+
+\begin{corollary}[Optimality of the moderate-deviation range]\label{cor:optimal}
+For every sufficiently small fixed $\theta>0$,
+\[
+\liminf_{p\downarrow0}\frac p{\theta^2}\log\P\bigl(W_p\ge\theta p^{-1/2}\bigr)\ge-\frac{I_{\rm prof}(2+2\theta)}{\theta^2}=-\frac12+\frac{11}{36}\theta+O(\theta^2)>-\frac12 .
+\]
+Equivalently, with $x=\theta p^{-1/2}$, the ratio $x^{-2}\log\P(W_p\ge x)$ stays bounded away from
+$-\frac12$ from above, so the Gaussian asymptotic~\eqref{eq:md} fails at $x\asymp p^{-1/2}$.
+\end{corollary}
+
+\begin{proof}
+By~\eqref{eq:mean}, the event $p^2M_p\ge2+2\theta$ implies
+\[
+W_p\ge\frac{p^{3/2}}2\Bigl(\frac{2\theta}{p^2}+\frac1p+1\Bigr)\ge\theta p^{-1/2}.
+\]
+Theorem~\ref{thm:LD} gives the first inequality, and~\eqref{eq:Iexp} with $d=2\theta$ gives
+$I_{\rm prof}(2+2\theta)=\frac{\theta^2}2-\frac{11}{36}\theta^3+O(\theta^4)$.
+\end{proof}
+
+\section*{Statements and declarations}
+
+\noindent\textbf{Funding.} The author received no specific funding for this work.
+
+\noindent\textbf{Competing interests.} The author declares no financial or non-financial competing
+interests relevant to this work.
+
+\noindent\textbf{Data and code availability.} Not applicable. No datasets were generated or
+analysed, and no computer code is used in the proofs.
+
+\noindent\textbf{Author contributions.} The author is the sole author and is responsible for
+the research and the preparation, revision and final content of the manuscript. The use of AI
+assistance is disclosed below.
+
+\noindent\textbf{AI assistance.} AI tools were used to assist with literature searches, the
+development and checking of arguments, and the language and \LaTeX{} preparation of the manuscript.
+The author reviewed all content and takes full responsibility for it.
+
+\begin{thebibliography}{99}
+\bibitem{BBLM} S.~Boucheron, O.~Bousquet, G.~Lugosi and P.~Massart, Moment inequalities for functions of independent random variables, \emph{Ann.\ Probab.}\ \textbf{33} (2005), 514--560.
+\bibitem{CKLMSSX} H.~V.~Chu, D.~King, N.~Luntzlara, T.~C.~Martinez, S.~J.~Miller, L.~Shao, C.~Sun and V.~Xu, Generalizing the distribution of missing sums in sumsets, \emph{J.\ Number Theory} \textbf{239} (2022), 402--444.
+\bibitem{Freedman} D.~A.~Freedman, On tail probabilities for martingales, \emph{Ann.\ Probab.}\ \textbf{3} (1975), 100--118.
+\bibitem{GM} B.~Green and R.~Morris, Counting sets with small sumset and applications, \emph{Combinatorica} \textbf{36} (2016), 129--159.
+\bibitem{JKMY} A.~Jambhale, R.~Kaldybayev, S.~J.~Miller and C.~Yao, Limiting behavior in missing sums of sumsets, arXiv:2401.17254v2 (2024).
+\bibitem{JM} R.~Jeong and S.~J.~Miller, Phase transitions for sparse random sets under linear forms, arXiv:2309.01801v3.
+\bibitem{KRT} K.~Krokowski, A.~Reichenbachs and C.~Th\"ale, Discrete Malliavin--Stein method: Berry--Esseen bounds for random graphs and percolation, \emph{Ann.\ Probab.}\ \textbf{45} (2017), 1071--1109.
+\bibitem{LMO} O.~Lazarev, S.~J.~Miller and K.~O'Bryant, Distribution of missing sums in sumsets, arXiv:1109.4700v3 (2012).
+\bibitem{MO} G.~Martin and K.~O'Bryant, Many sets have more sums than differences, in \emph{Additive Combinatorics}, CRM Proc.\ Lecture Notes \textbf{43}, Amer.\ Math.\ Soc., 2007, 287--305.
+\bibitem{NV} R.~Nenadov and L.~Verlinde, The typical structure of sets with large sumset, arXiv:2605.29680v2 (2026).
+\bibitem{Petrov} V.~V.~Petrov, \emph{Sums of Independent Random Variables}, Springer, 1975.
+\bibitem{Whitt} W.~Whitt, Proofs of the martingale FCLT, \emph{Probab.\ Surv.}\ \textbf{4} (2007), 268--302.
+\end{thebibliography}
+
+\end{document}
