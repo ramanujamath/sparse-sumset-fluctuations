@@ -1,6 +1,14 @@
 \documentclass[11pt]{article}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage[margin=1in]{geometry}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Anonymous}
+\fancyhead[R]{\small Sparse random sumsets}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\headheight}{14pt}
 \usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
 
 \newtheorem{theorem}{Theorem}[section]
@@ -25,6 +33,7 @@
 
 \begin{document}
 \maketitle
+\thispagestyle{plain}
 
 \begin{abstract}
 Let $A_p$ contain each nonnegative integer independently with probability $p$, and let $M_p$
